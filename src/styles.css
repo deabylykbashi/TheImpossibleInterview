@@ -1,0 +1,68 @@
+/* ============================================================
+   STYLES  (intentionally minimal: replace freely)
+   ============================================================ */
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background: #111; }
+
+/* The "stage" is the game window. It keeps a 16:9 ratio and scales to fit any screen.
+   Everything inside is positioned with % so it stays responsive. */
+.stage {
+  position: relative; overflow: hidden;
+  width: min(100vw, 100vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto; top: 50%; transform: translateY(-50%);
+  background: #222; color: #fff;
+}
+
+/* LAYERS: each is a full-size absolute box stacked by z-index.
+   Add more layers (weather, particles, vignette...) the same way. */
+.layer { position: absolute; inset: 0; }
+.layer-background { z-index: 0; }
+.layer-characters { z-index: 1; pointer-events: none; }
+.layer-hotspots   { z-index: 2; }
+.layer-ui         { z-index: 3; pointer-events: none; }   /* children re-enable pointer events */
+.layer-overlay    { z-index: 4; pointer-events: none; }
+
+/* Question box: sits on top of the background as its own element */
+.question {
+  position: absolute; left: 5%; right: 5%; top: 6%;
+  padding: 2% 3%; background: rgba(0,0,0,.55);
+  border: 1px solid #fff5; border-radius: 8px;
+  font-size: clamp(14px, 2.4vw, 28px); pointer-events: auto;
+}
+
+/* Answer buttons container */
+.choices {
+  position: absolute; left: 10%; right: 10%; bottom: 6%;
+  display: flex; flex-direction: column; gap: 2%;
+}
+.choice {
+  pointer-events: auto; cursor: pointer; text-align: left;
+  padding: 1.2% 2%; margin-bottom: 1%;
+  background: rgba(255,255,255,.15); color: #fff;
+  border: 1px solid #fff8; border-radius: 6px;
+  font-size: clamp(12px, 1.9vw, 22px);
+}
+.choice:hover { background: rgba(255,255,255,.35); }
+
+/* Clickable zone for map scenes (position given in % by the scene data) */
+.hotspot {
+  position: absolute; cursor: pointer;
+  border: 2px dashed #fff8; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.08); color: #fff;
+  font-size: clamp(11px, 1.6vw, 20px);
+}
+.hotspot:hover { background: rgba(255,255,255,.3); }
+
+.menu-title { position: absolute; top: 25%; width: 100%; text-align: center;
+              font-size: clamp(24px, 6vw, 72px); }
+.menu-buttons { position: absolute; top: 55%; width: 100%; text-align: center; pointer-events: auto; }
+
+/* SCENE TRANSITION: the scene wrapper fades in each time the scene changes */
+.scene { position: absolute; inset: 0; animation: fadeIn .4s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Example reusable animations: add class names to elements via scene data */
+.anim-bounce { animation: bounce 1s infinite; }
+@keyframes bounce { 50% { transform: translateY(-3%); } }
